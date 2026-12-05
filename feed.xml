@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0">
+<channel>
+  <title>Homely Finds blog</title>
+  <link>https://homelyfinds.github.io/blog/</link>
+  <description>Posts and buying guides on everyday home products.</description>
+  <language>en-us</language>
+  <item>
+    <title>How to Choose a Kitchen Sink Strainer (and Keep Your Drain Clear)</title>
+    <link>https://homelyfinds.github.io/blog/sink-strainer-guide.html</link>
+    <guid>https://homelyfinds.github.io/blog/sink-strainer-guide.html</guid>
+    <pubDate>Fri, 04 Dec 2026 12:00:00 +0000</pubDate>
+    <description>What to look for in a sink strainer, over-the-sink colander and sponge holder, plus simple habits that prevent clogs.</description>
+  </item>
+  <item>
+    <title>Olive Oil Sprayers: What to Look For Before You Buy</title>
+    <link>https://homelyfinds.github.io/blog/olive-oil-sprayer-guide.html</link>
+    <guid>https://homelyfinds.github.io/blog/olive-oil-sprayer-guide.html</guid>
+    <pubDate>Thu, 03 Dec 2026 12:00:00 +0000</pubDate>
+    <description>Glass or plastic, how big, which oils work and how to stop the nozzle clogging — a short guide to refillable oil sprayers.</description>
+  </item>
+  <item>
+    <title>Splatter Covers and Warming Trays: Keeping Food Hot and the Microwave Clean</title>
+    <link>https://homelyfinds.github.io/blog/keep-food-hot-microwave-guide.html</link>
+    <guid>https://homelyfinds.github.io/blog/keep-food-hot-microwave-guide.html</guid>
+    <pubDate>Wed, 02 Dec 2026 12:00:00 +0000</pubDate>
+    <description>How to choose a microwave splatter cover and an electric warming tray, and the food-safety basics that go with them.</description>
+  </item>
+</channel>
+</rss>

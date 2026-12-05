@@ -472,3 +472,42 @@ dialog.modal .detail-media{ top: 0; }
   display:inline-flex; align-items:center; justify-content:center; gap:6px;
 }
 .card-actions .details-btn{ border:1px solid var(--line); }
+
+/* ---------- blog ---------- */
+.guide-card.featured{
+  grid-column: 1 / -1;
+  background: var(--blue-deep); border-color: var(--blue-deep); color: #F6F1E6;
+  padding: 30px;
+}
+.guide-card.featured .kicker{ color: var(--mustard); }
+.guide-card.featured h3{ font-size: clamp(1.5rem, 3vw, 2.1rem); max-width: 28ch; color:#fff; }
+.guide-card.featured p{ color: rgba(246,241,230,0.85); font-size:1rem; max-width: 62ch; }
+.guide-card.featured .post-meta{ color: rgba(246,241,230,0.7); }
+.guide-card.featured .read{ color:#fff; }
+.guide-card.featured:hover{ border-color: var(--mustard); }
+.post-meta{ font-size: 0.8rem; color: var(--ink-soft); margin:0; }
+
+.post-list{ display:flex; flex-direction:column; max-width: 780px; }
+.post-row{ padding: 26px 0; border-bottom: 1px solid var(--line); }
+.post-row:first-child{ padding-top:0; }
+.post-row h2{ font-size: clamp(1.4rem, 2.6vw, 1.8rem); line-height:1.2; margin: 6px 0 8px; }
+.post-row h2 a{ text-decoration:none; }
+.post-row h2 a:hover{ color: var(--blue); text-decoration: underline; text-underline-offset:3px; }
+.post-row p{ margin: 0 0 10px; color: var(--ink-soft); }
+.post-row .post-meta{ margin:0; text-transform: uppercase; letter-spacing:.08em; font-weight:700; font-size:0.72rem; }
+.post-row .read{ font-weight:700; font-size:0.9rem; color: var(--blue-deep); text-decoration:none; }
+.post-row .read:hover{ text-decoration:underline; }
+
+.byline{ color: var(--ink-soft); font-size: 0.9rem; margin: 16px 0 0; }
+.byline strong{ color: var(--ink); }
+.byline a{ color: var(--blue-deep); font-weight:600; }
+
+.follow-box{
+  margin-top: 44px; padding: 22px 24px;
+  background: var(--card-bg); border:1px solid var(--line); border-radius: var(--radius);
+}
+.follow-box strong{ font-family:'Fraunces',serif; font-size:1.2rem; }
+.follow-box p{ margin: 6px 0 0; font-size: 0.96rem; color: var(--ink-soft); }
+.more-posts{ max-width: var(--maxw); padding: 0 0 70px; }
+.more-posts h2{ font-size: 1.6rem; margin: 0 0 18px; }
+.hero-card li .num{ min-width: 46px; }
