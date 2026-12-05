@@ -1,15 +1,18 @@
 /* Homely Finds — progressive enhancement only.
-   The pages are complete HTML without this file; it adds the photo gallery,
-   inline Facebook reels, search and category filters. */
+   Every page is complete HTML without this file. It adds the photo gallery,
+   inline Facebook reels, the product-details popup, search and category filters. */
 (function(){
   var y = document.getElementById('year');
   if (y) y.textContent = new Date().getFullYear();
+
+  var hasDialog = typeof HTMLDialogElement === 'function';
 
   // Missing photo -> house emoji instead of a broken-image icon
   document.addEventListener('error', function(e){
     var img = e.target;
     if (!(img instanceof HTMLImageElement)) return;
-    if (img.closest('.gal-thumb')) { img.closest('.gal-thumb').style.visibility = 'hidden'; return; }
+    var thumb = img.closest('.gal-thumb');
+    if (thumb) { thumb.style.visibility = 'hidden'; return; }
     var holder = img.closest('.gal-main') || img.closest('.mini-find');
     if (!holder) return;
     var span = document.createElement('span');
@@ -17,9 +20,6 @@
     span.textContent = '🏠';
     img.replaceWith(span);
   }, true);
-
-  var grid = document.getElementById('product-grid');
-  if (!grid) return;
 
   /* ---------- gallery ---------- */
   function slide(g, i){
@@ -41,20 +41,20 @@
   }
 
   /* ---------- Facebook reel (inline player, loaded only on click) ---------- */
+  function closeReel(a){
+    var box = a.nextElementSibling;
+    if (box && box.classList.contains('reel-box')) box.remove();
+    a.setAttribute('aria-expanded', 'false');
+    a.lastChild.textContent = ' Watch the reel';
+  }
   function toggleReel(a){
     var box = a.nextElementSibling;
-    if (box && box.classList.contains('reel-box')) {
-      box.remove();
-      a.setAttribute('aria-expanded', 'false');
-      a.lastChild.textContent = ' Watch the reel';
-      return;
-    }
-    var name = a.closest('.card').querySelector('h3').textContent;
+    if (box && box.classList.contains('reel-box')) { closeReel(a); return; }
     box = document.createElement('div');
     box.className = 'reel-box';
     var f = document.createElement('iframe');
     f.className = 'reel-frame';
-    f.title = name + ' — Facebook reel';
+    f.title = (a.dataset.name || 'Product') + ' — Facebook reel';
     f.loading = 'lazy';
     f.allow = 'autoplay; clipboard-write; encrypted-media; picture-in-picture; web-share';
     f.allowFullscreen = true;
@@ -69,21 +69,67 @@
     a.lastChild.textContent = ' Hide the reel';
   }
 
-  grid.addEventListener('click', function(e){
+  /* ---------- product details popup (native <dialog>) ---------- */
+  function openModal(dlg, slug){
+    if (!dlg.open) dlg.showModal();
+    try { history.replaceState(null, '', '#details-' + slug); } catch (err) {}
+    var body = dlg.querySelector('.modal-inner'); if (body) dlg.scrollTop = 0;
+  }
+  // 'close' doesn't bubble, so listen in the capture phase
+  document.addEventListener('close', function(e){
+    var dlg = e.target;
+    if (!dlg || !dlg.classList || !dlg.classList.contains('modal')) return;
+    dlg.querySelectorAll('a.reel-btn').forEach(closeReel); // stops any playing video
+    if (location.hash.indexOf('#details-') === 0) {
+      try { history.replaceState(null, '', location.pathname + location.search); } catch (err) {}
+    }
+  }, true);
+
+  /* ---------- one click handler for everything ---------- */
+  document.addEventListener('click', function(e){
     var reel = e.target.closest('a.reel-btn');
     if (reel){ e.preventDefault(); toggleReel(reel); return; }
-    var el = e.target.closest('[data-action]');
-    if (!el) return;
-    var g = el.closest('.gallery');
-    if (!g) return;
-    var cur = Number(g.dataset.index || 0);
-    var act = el.dataset.action;
-    if (act === 'prev') slide(g, cur - 1);
-    else if (act === 'next') slide(g, cur + 1);
-    else if (act === 'thumb') slide(g, Number(el.dataset.i));
+
+    var act = e.target.closest('[data-action]');
+    if (act){
+      var g = act.closest('.gallery');
+      if (g){
+        var cur = Number(g.dataset.index || 0);
+        var a = act.dataset.action;
+        if (a === 'prev') slide(g, cur - 1);
+        else if (a === 'next') slide(g, cur + 1);
+        else if (a === 'thumb') slide(g, Number(act.dataset.i));
+      }
+      return;
+    }
+
+    var det = e.target.closest('a[data-details]');
+    if (det && hasDialog){
+      var dlg = document.getElementById('modal-' + det.dataset.details);
+      if (dlg){ e.preventDefault(); openModal(dlg, det.dataset.details); }
+      return;
+    }
+
+    var close = e.target.closest('[data-close]');
+    if (close){ close.closest('dialog').close(); return; }
+
+    // click on the dimmed backdrop (the target is the <dialog> itself)
+    if (e.target.tagName === 'DIALOG' && e.target.classList.contains('modal')) e.target.close();
   });
 
-  /* ---------- search + category filter ---------- */
+  // Deep link: index.html#details-<product> (on load, and when the hash changes)
+  function openFromHash(){
+    if (!hasDialog || location.hash.indexOf('#details-') !== 0) return;
+    var slug = location.hash.slice(9);
+    var d = document.getElementById('modal-' + slug);
+    if (d && !d.open) openModal(d, slug);
+  }
+  window.addEventListener('hashchange', openFromHash);
+  openFromHash();
+
+  /* ---------- search + category filter (home page only) ---------- */
+  var grid = document.getElementById('product-grid');
+  if (!grid) return;
   var cards = Array.prototype.slice.call(grid.querySelectorAll('.card'));
   var input = document.getElementById('search-input');
   var count = document.getElementById('result-count');

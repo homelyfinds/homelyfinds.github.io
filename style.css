@@ -388,3 +388,87 @@ footer{ padding: 40px 0 54px; border-top: 1px solid var(--line); }
   .mini-find img, .mini-find .ph{ width:72px; height:72px; }
   .mini-find .shop-btn{ grid-column: 1 / -1; }
 }
+
+/* ---------- card additions: best-for line, details button ---------- */
+.card h3 .title-link{ text-decoration:none; }
+.card h3 .title-link:hover{ text-decoration:underline; text-underline-offset:3px; }
+.best{ font-size:0.86rem; margin:-4px 0 0; color: var(--ink); }
+.best strong{ color: var(--blue-deep); }
+.details-btn{
+  display:inline-flex; align-items:center; justify-content:center;
+  font-weight:700; font-size:0.86rem; text-decoration:none;
+  padding: 10px 14px; border-radius: 8px;
+  background: var(--shelf); color: var(--blue-deep); border:1px solid var(--line);
+}
+.details-btn:hover{ background:#e3d7bb; }
+
+/* ---------- product detail (popup + standalone page) ---------- */
+.detail{ display:grid; grid-template-columns: minmax(0,1fr) minmax(0,1.05fr); gap: 32px; align-items:start; }
+.detail-media{ position:sticky; top: 90px; }
+.detail-body{ display:flex; flex-direction:column; gap:12px; }
+.detail-title{ font-size: clamp(1.5rem, 3vw, 2rem); line-height:1.15; }
+.detail-lede{ margin:0; font-size:1.02rem; color: var(--ink-soft); }
+.detail-text{ margin:0; }
+.detail-body h3{ font-size:1.1rem; margin: 10px 0 0; }
+.detail-body ul{ margin:6px 0 0; padding-left: 20px; }
+.detail-body li{ margin-bottom:6px; }
+.detail-body .best{ margin:0; font-size:0.95rem; }
+.detail-body .guide-link{ margin:0; font-size:0.92rem; }
+.detail-body .guide-link a{ color: var(--blue-deep); font-weight:600; }
+.detail-body .shop-btn{ margin-top: 4px; }
+.detail-body .reel-btn{ align-self:flex-start; }
+.detail .fine{ font-size:0.8rem; color: var(--ink-soft); margin:0; }
+.detail-page{ padding: 34px 28px 70px; }
+.detail-page > .note{
+  background: var(--card-bg); border:1px solid var(--line); border-left:4px solid var(--mustard);
+  border-radius: 0 var(--radius) var(--radius) 0; padding: 12px 16px; font-size:0.9rem; color: var(--ink-soft);
+  margin: 0 0 26px;
+}
+.detail-page .detail-media{ top: 100px; }
+.back-shelf{ margin-top: 34px; font-weight:700; }
+.back-shelf a{ color: var(--blue-deep); text-decoration:none; }
+.back-shelf a:hover{ text-decoration:underline; }
+
+dialog.modal{
+  width: min(960px, calc(100% - 28px));
+  max-height: calc(100dvh - 28px);
+  padding:0; border:1px solid var(--line); border-radius: 14px;
+  background: var(--bg); color: var(--ink);
+  box-shadow: 0 30px 80px rgba(20,20,20,0.35);
+  overflow:auto;
+}
+dialog.modal::backdrop{ background: rgba(30,28,24,0.6); }
+.modal-inner{ position:relative; padding: 34px 34px 30px; }
+.modal-close{
+  position:absolute; top:10px; right:12px; z-index:3;
+  width:38px; height:38px; border-radius:50%;
+  border:1px solid var(--line); background: var(--card-bg); color: var(--ink);
+  font-size:1.5rem; line-height:1; cursor:pointer;
+}
+.modal-close:hover{ background: var(--mustard); }
+body:has(dialog.modal[open]){ overflow:hidden; }
+dialog.modal .detail-media{ top: 0; }
+
+@media (max-width: 760px){
+  .detail{ grid-template-columns: 1fr; gap:20px; }
+  .detail-media{ position:static; }
+  .modal-inner{ padding: 52px 18px 24px; }
+  .detail-page{ padding: 26px 20px 60px; }
+}
+
+/* ---------- equal-size cards, buttons on one row ---------- */
+.grid{ align-items: stretch; }
+.card{ height: 100%; }
+/* thumbnail row has a fixed height, so 1-photo and 5-photo cards match */
+.gal-thumbs{ height: 52px; }
+.gal-thumb{ flex: none; width: 52px; height: 52px; max-width: none; aspect-ratio: auto; }
+.card-foot{ margin-top: auto; display:flex; flex-direction:column; gap:10px; }
+.card-foot .ad-tag{ margin:0; }
+.card-actions{ display:flex; flex-wrap:wrap; gap:10px; }
+.card-actions .details-btn,
+.card-actions .shop-btn{
+  flex: 1 1 130px; min-width:0; margin:0;
+  padding: 11px 8px; font-size: 0.84rem; white-space: nowrap;
+  display:inline-flex; align-items:center; justify-content:center; gap:6px;
+}
+.card-actions .details-btn{ border:1px solid var(--line); }
